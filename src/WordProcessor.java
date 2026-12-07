@@ -1,3 +1,5 @@
+import exceptions.*;
+
 public class WordProcessor {
     String text = "";
 
@@ -36,10 +38,9 @@ public class WordProcessor {
         return "7";
     }
 
-    public void setText(String textInput) {
-        text = textInput;
-    }
-
+    public void setText(String textInput) throws StringFormatException {
+    text = InputValidator.validateText(textInput);
+}
 
     public String getText() {
         return text;

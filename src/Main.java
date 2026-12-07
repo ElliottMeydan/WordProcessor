@@ -1,3 +1,4 @@
+import exceptions.*;
 import java.util.Scanner;
 
 public class Main {
@@ -6,14 +7,17 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
-        System.out.println("Enter the text you want to process: ");
-        processor.setText(scanner.nextLine());
+        readText(scanner, processor, "Enter the text you want to process: ");
+
         while (running) {
             printMenu(processor);
             System.out.print("Choose an option: ");
             String choice = scanner.nextLine().trim();
 
-            if (choice.equals("0")) {
+            try {
+                 InputValidator.validateMenuChoice(choice, 0, 8);
+                
+                if (choice.equals("0")) {
                 running = false;
                 System.out.println("Goodbye!");
                 continue;
@@ -28,7 +32,8 @@ public class Main {
                 case "5" -> processor.toPascalCase();
                 case "6" -> processor.toKebabCase();
                 case "7" -> processor.toTitleCase();
-                case "8" -> {System.out.print("Enter the new text: ");
+                case "8" -> {
+                    System.out.print("Enter the new text: ");
                     processor.setText(scanner.nextLine());
                     yield processor.getText();
                 }
@@ -36,10 +41,26 @@ public class Main {
             };
 
             System.out.println("Result: " + result + "\n");
+       
+        } catch (StringFormatException e) {
+                System.out.println("Error: " + e.getMessage() + "\n");
         }
-        scanner.close();
     }
+    scanner.close();
+}
 
+// Used only for the first text entry: keeps asking until the text is valid
+private static void readText(Scanner scanner, WordProcessor processor, String prompt) {
+    while (true) {
+        System.out.print(prompt);
+        try {
+            processor.setText(scanner.nextLine());
+            return;
+        } catch (StringFormatException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
 
     private static void printMenu(WordProcessor processor) {
         System.out.println("===== Word Processor =====");
