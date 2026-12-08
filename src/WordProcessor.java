@@ -1,41 +1,65 @@
 import exceptions.*;
 
 public class WordProcessor {
-    String text = "";
+    String text, formatText = "";
 
     public String toUpperCase() {
-        text = text.toUpperCase();
-        return text;
+        formatText = text.toUpperCase();
+        return formatText;
     }
 
     public String toLowerCase() {
-        text = text.toLowerCase();
-        return text;
+        formatText = text.toLowerCase();
+        return formatText;
     }
 
     public String toSnakeCase() {
-        text = text.toLowerCase();
-        text = text.trim().replaceAll("\\s+", "_");
-        return text;
+        formatText = text.toLowerCase();
+        formatText = text.trim().replaceAll("\\s+", "_");
+        return formatText;
     }
 
     public String toCamelCase() {
-        return "4";
+        String[] words = text.trim().toLowerCase().split("\s+");
+        StringBuilder result = new StringBuilder(words[0]);
+        for (int i = 1; i < words.length; i++) {
+            result.append(words[i].substring(0, 1).toUpperCase()).append(words[i].substring(1));
+        }
+        formatText = result.toString();
+        return formatText;
     }
 
 
     public String toPascalCase() {
-        return "5";
+        String[] words = text.trim().toLowerCase().split("\s+");
+        StringBuilder result = new StringBuilder();
+        for (String word : words) {
+            result.append(
+                    word.substring(0, 1).toUpperCase() + word.substring(1)
+            );
+        }
+        formatText = result.toString();
+        return formatText;
     }
 
 
     public String toKebabCase() {
-        return "6";
+        formatText = text.toLowerCase();
+        formatText = text.trim().replaceAll("\s+", "-");
+        return formatText;
     }
 
 
     public String toTitleCase() {
-        return "7";
+        String[] words = text.trim().toLowerCase().split("\s+");
+        StringBuilder result = new StringBuilder();
+        for (String word : words) {
+            result.append(
+                    word.substring(0, 1).toUpperCase() + word.substring(1) + " "
+            );
+        }
+        formatText = result.toString();
+        return formatText;
     }
 
     public void setText(String textInput) throws StringFormatException {
@@ -44,5 +68,9 @@ public class WordProcessor {
 
     public String getText() {
         return text;
+    }
+
+    public String getFormatText () {
+        return formatText;
     }
 }

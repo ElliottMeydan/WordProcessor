@@ -35,7 +35,7 @@ public class Main {
                 case "8" -> {
                     System.out.print("Enter the new text: ");
                     processor.setText(scanner.nextLine());
-                    yield processor.getText();
+                    yield processor.getFormatText();
                 }
                 default -> "";
             };
@@ -64,7 +64,7 @@ private static void readText(Scanner scanner, WordProcessor processor, String pr
 
     private static void printMenu(WordProcessor processor) {
         System.out.println("===== Word Processor =====");
-        System.out.println("Your current text input is "+processor.getText()+".");
+        System.out.println("Your current text input is "+processor.getFormatText());
         System.out.println("==========================");
         System.out.println("1. Uppercase");
         System.out.println("2. Lowercase");
