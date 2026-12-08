@@ -64,6 +64,7 @@ public class WordProcessor {
 
     public void setText(String textInput) throws StringFormatException {
     text = InputValidator.validateText(textInput);
+    formatText = InputValidator.validateText(textInput);
 }
 
     public String getText() {
